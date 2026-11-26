@@ -45,6 +45,11 @@ public class GamePanel extends JPanel implements KeyListener {
         }
         enemy1.moveToPLayer(playerX, playerY);
         enemy2.moveToPLayer(playerX, playerY); //каждый раз после таймера враги получают координаты игрока
+        checkCollisions();
+        if (playerHealth <= 0) {
+            timer.stop();
+            System.out.println("GAME OVER!");
+        }
         repaint();
     }
     @Override 
@@ -58,6 +63,8 @@ public class GamePanel extends JPanel implements KeyListener {
         g.fillRect(playerX + 10, playerY + 60, 40, 70);
         enemy1.draw(g);
         enemy2.draw(g);
+        g.setColor(Color.RED);
+        g.drawString("HP: " + playerHealth, 20, 20);
     }
     @Override 
     public void keyTyped(KeyEvent e) {
@@ -94,22 +101,22 @@ public class GamePanel extends JPanel implements KeyListener {
         }
     }
     public boolean isColliding(int x1, int y1, int x2, int y2) {
-        return (x1 < x2 + 30) && (x1 + 30 > x2) && (y1 < y2 + 30) && (y1 + 30 > y2); //пересекаются ли персонажи
+        return (x1 < x2 + 30) && (x1 + 30 > x2) && (y1 < y2 + 30) && (y1 + 30 > y2); //пересекаются ли персонажи и враги
     }
-    public void checkCollisions() {
-        long currentTime = System.currentTimeMillis();
-        if (currentTime - lastDamageTime < damageCooldown) {
-            return;
+    public void checkCollisions() { // проверка столкновений 
+        long curTime = System.currentTimeMillis(); // long для больших чисел
+        if (curTime - lastDamageTime < damageCooldown) {
+            return; // не проверяем столкновения пока задержка не кончилась
         }
         if (isColliding(playerX, playerY, enemy1.getX(), enemy1.getY())) {
-            playerHealth -= enemy1.getDamage();
-        }
-        if (isColliding(playerX, playerY, enemy2.getX(), enemy2.getY())) {
-            playerHealth -= enemy2.getDamage();
+            playerHealth -= enemy1.getDamage(); // если косаются то отнимается урон
+            lastDamageTime = curTime;
+        } else if (isColliding(playerX, playerY, enemy2.getX(), enemy2.getY())) {
+            playerHealth -= enemy2.getDamage(); // аналогично
+            lastDamageTime = curTime;
         }
         if (playerHealth < 0) {
             playerHealth = 0;
         }
     }
-
 }
