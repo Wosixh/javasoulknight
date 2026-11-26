@@ -8,6 +8,10 @@ public class GamePanel extends JPanel implements KeyListener {
     private Enemy enemy2;
     private int playerX = 370;
     private int playerY = 250;
+    private int playerHealth = 100;
+    private int maxHealth = 100;
+    private long lastDamageTime = 0; //время послденего получения урона
+    private int damageCooldown = 1000; //кулдаун атаки
     private int playerSpeed = 5;
     private boolean up = false;
     private boolean down = false;
@@ -15,8 +19,8 @@ public class GamePanel extends JPanel implements KeyListener {
     private boolean right = false;
     private Timer timer; //таймер для того чтобы каждый раз проврерять нажата клавиша или нет
     public GamePanel() {
-        enemy1 = new Enemy(200, 100 , "slime", 15, 10);
-        enemy2 = new Enemy(400, 100 , "zombi", 15, 10);
+        enemy1 = new Enemy(200, 100 , "slime", 15, 10, 3);
+        enemy2 = new Enemy(400, 100 , "zombi", 15, 10, 2);
         addKeyListener(this); //обработчик нажатий
         setFocusable(true); //получает нажатия клавиатуры
         timer = new Timer(16, e -> updateGame()); //стрелочка это лямбда выражение, озн. действ. которое нужно сделать
@@ -89,4 +93,23 @@ public class GamePanel extends JPanel implements KeyListener {
             right = false;
         }
     }
+    public boolean isColliding(int x1, int y1, int x2, int y2) {
+        return (x1 < x2 + 30) && (x1 + 30 > x2) && (y1 < y2 + 30) && (y1 + 30 > y2); //пересекаются ли персонажи
+    }
+    public void checkCollisions() {
+        long currentTime = System.currentTimeMillis();
+        if (currentTime - lastDamageTime < damageCooldown) {
+            return;
+        }
+        if (isColliding(playerX, playerY, enemy1.getX(), enemy1.getY())) {
+            playerHealth -= enemy1.getDamage();
+        }
+        if (isColliding(playerX, playerY, enemy2.getX(), enemy2.getY())) {
+            playerHealth -= enemy2.getDamage();
+        }
+        if (playerHealth < 0) {
+            playerHealth = 0;
+        }
+    }
+
 }
