@@ -2,8 +2,8 @@ public class SoulKnight {
     public static void main(String[] args) {
         Player mage = new Player("Mage", 100, 50);
         Room room = new Room();
-        room.addEnemy(new Enemy(200, 100 , "slime", 15, 10));
-        room.addEnemy(new Enemy(400, 500, "zombi", 70, 25));
+        room.addEnemy(new Enemy(200, 100 , "slime", 15, 10, 3));
+        room.addEnemy(new Enemy(400, 500, "zombi", 70, 25, 2));
         room.showEnemies();
         mage.attack(room.getEnemies().get(0));
         if (room.getEnemies().get(0).getHealth() == 0) {
