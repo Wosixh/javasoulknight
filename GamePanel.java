@@ -39,6 +39,8 @@ public class GamePanel extends JPanel implements KeyListener {
         if (playerY > getHeight() - 130) {
             playerY = getHeight() - 130;
         }
+        enemy1.moveToPLayer(playerX, playerY);
+        enemy2.moveToPLayer(playerX, playerY); //каждый раз после таймера враги получают координаты игрока
         repaint();
     }
     @Override 
