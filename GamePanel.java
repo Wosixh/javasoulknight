@@ -1,0 +1,90 @@
+import javax.swing.*;
+import java.awt.event.*;
+import java.awt.*;
+
+
+public class GamePanel extends JPanel implements KeyListener {
+    private Enemy enemy1;
+    private Enemy enemy2;
+    private int playerX = 370;
+    private int playerY = 250;
+    private int playerSpeed = 5;
+    private boolean up = false;
+    private boolean down = false;
+    private boolean left = false;
+    private boolean right = false;
+    private Timer timer; //таймер для того чтобы каждый раз проврерять нажата клавиша или нет
+    public GamePanel() {
+        enemy1 = new Enemy(200, 100 , "slime", 15, 10);
+        enemy2 = new Enemy(400, 100 , "zombi", 15, 10);
+        addKeyListener(this); //обработчик нажатий
+        setFocusable(true); //получает нажатия клавиатуры
+        timer = new Timer(16, e -> updateGame()); //стрелочка это лямбда выражение, озн. действ. которое нужно сделать
+        timer.start();
+    }
+    public void updateGame() {
+        if (up) playerY -= playerSpeed;
+        if (down) playerY += playerSpeed;
+        if (left) playerX -= playerSpeed;
+        if (right) playerX += playerSpeed;
+        if (playerX < 0) {
+            playerX = 0;
+        }
+        if (playerY < 0) {
+            playerY = 0;
+        }
+        if (playerX > getWidth() - 60) {
+            playerX = getWidth() - 60;
+        }
+        if (playerY > getHeight() - 130) {
+            playerY = getHeight() - 130;
+        }
+        repaint();
+    }
+    @Override 
+    protected void paintComponent(Graphics g) { //когда нужно рисовать панель
+        super.paintComponent(g);
+        g.setColor(Color.DARK_GRAY);
+        g.fillRect(0, 0, 1280, 720);
+        g.setColor(Color.YELLOW);
+        g.fillOval(playerX , playerY, 60, 60);
+        g.setColor(Color.ORANGE);
+        g.fillRect(playerX + 10, playerY + 60, 40, 70);
+        enemy1.draw(g);
+        enemy2.draw(g);
+    }
+    @Override 
+    public void keyTyped(KeyEvent e) {
+
+    }
+    public void keyPressed(KeyEvent e) {
+        int key = e.getKeyCode();
+        if (key == KeyEvent.VK_W || key == KeyEvent.VK_UP) {
+            up = true;
+        }
+        if (key == KeyEvent.VK_S || key == KeyEvent.VK_DOWN) {
+            down = true;
+        }
+        if (key == KeyEvent.VK_A || key == KeyEvent.VK_LEFT) {
+            left = true;
+        }
+        if (key == KeyEvent.VK_D || key == KeyEvent.VK_RIGHT) {
+            right = true;
+        }
+    }
+    public void keyReleased(KeyEvent e) {
+        int key = e.getKeyCode();
+        if (key == KeyEvent.VK_W || key == KeyEvent.VK_UP) {
+            up = false;
+        }
+        if (key == KeyEvent.VK_S || key == KeyEvent.VK_DOWN) {
+            down = false;
+        }
+        if (key == KeyEvent.VK_A || key == KeyEvent.VK_LEFT) {
+            left = false;
+        }
+        if (key == KeyEvent.VK_D || key == KeyEvent.VK_RIGHT) {
+            right = false;
+        }
+    }
+}
