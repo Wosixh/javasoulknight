@@ -1,3 +1,5 @@
+import java.awt.Graphics;
+
 public class Bullet {
     private double x;
     private double y;
@@ -9,8 +11,21 @@ public class Bullet {
     public Bullet(int startX, int startY, int targX, int targY) {
         this.x = startX;
         this.y = startY;
-        this.velX = targX;
-        this.velY = targY;
+        double dx = targX - startX;
+        double dy = targY - startY;
+        double dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist == 0) {
+            dist = 1;
+        }
+        velX = dx / (dist * speed);
+        velY = dy /  (dist * speed);
     }
-    
+    public void updatePl() {
+        x += velX;
+        y += velY;
+    }
+    public void draw(Graphics g) {
+        g.setColor(Color.RED);
+        g.fillOval((int) x, (int) y, size, size);
+    }
 }
