@@ -1,9 +1,13 @@
 import javax.swing.*;
 import java.awt.event.*;
 import java.awt.*;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.util.ArrayList;
+import java.util.Iterator;
 
 
-public class GamePanel extends JPanel implements KeyListener {
+public class GamePanel extends JPanel implements KeyListener, MouseListener {
     private Enemy enemy1;
     private Enemy enemy2;
     private int playerX = 370;
