@@ -10,6 +10,7 @@ import java.util.Iterator;
 public class GamePanel extends JPanel implements KeyListener, MouseListener {
     private Enemy enemy1;
     private Enemy enemy2;
+    private ArrayList<Bullet> bullets = new ArrayList<>();
     private int playerX = 370;
     private int playerY = 250;
     private int playerHealth = 100;
@@ -122,5 +123,16 @@ public class GamePanel extends JPanel implements KeyListener, MouseListener {
         if (playerHealth < 0) {
             playerHealth = 0;
         }
+    }
+    public void shoot(int targX, int targY) {
+        double dx = targX - playerX;
+        double dy = targY - playerY;
+        double lenth = Math.sqrt(dx * dx + dy * dy);
+        if (lenth == 0) {
+            return;
+        }
+        double velX = dx / lenth;
+        double velY = dy / lenth;
+        bullets.add(new Bullet(playerX, playerY, velX, velY));
     }
 }

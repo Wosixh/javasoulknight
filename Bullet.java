@@ -9,7 +9,7 @@ public class Bullet {
     private int speed = 8;
     private int damage = 5;
     private int size = 8;
-    public Bullet(int startX, int startY, int targX, int targY) {
+    public Bullet(int startX, int startY, double targX, double targY) {
         this.x = startX;
         this.y = startY;
         double dx = targX - startX;
@@ -38,4 +38,5 @@ public class Bullet {
     public int getDamage() {
         return damage;
     }
+
 }
