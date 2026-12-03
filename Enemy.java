@@ -21,6 +21,7 @@ public class Enemy {
         if (health < 0) {
             health = 0;
         }
+        System.out.println("Здоровье врага: " + health);
     }
     public int getX() {
         return x;
@@ -55,5 +56,8 @@ public class Enemy {
         } else if (y > playerY) {
             y -= speed;
         }
+    }
+    public boolean isDead() {
+        return health <= 0;
     }
 }
