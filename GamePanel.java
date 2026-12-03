@@ -1,8 +1,6 @@
 import javax.swing.*;
 import java.awt.event.*;
 import java.awt.*;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 import java.util.ArrayList;
 import java.util.Iterator;
 
@@ -26,6 +24,7 @@ public class GamePanel extends JPanel implements KeyListener, MouseListener {
     public GamePanel() {
         enemy1 = new Enemy(200, 100 , "slime", 15, 10, 3);
         enemy2 = new Enemy(400, 100 , "zombi", 15, 10, 2);
+        addMouseListener(this);
         addKeyListener(this); //обработчик нажатий
         setFocusable(true); //получает нажатия клавиатуры
         timer = new Timer(16, e -> updateGame()); //стрелочка это лямбда выражение, озн. действ. которое нужно сделать
@@ -108,7 +107,7 @@ public class GamePanel extends JPanel implements KeyListener, MouseListener {
     public boolean isColliding(int x1, int y1, int x2, int y2) {
         return (x1 < x2 + 30) && (x1 + 30 > x2) && (y1 < y2 + 30) && (y1 + 30 > y2); //пересекаются ли персонажи и враги
     }
-    public void checkCollisions() { // проверка столкновений 
+    public void checkCollisions() { // проверка столкновений
         long curTime = System.currentTimeMillis(); // long для больших чисел
         if (curTime - lastDamageTime < damageCooldown) {
             return; // не проверяем столкновения пока задержка не кончилась
@@ -134,5 +133,27 @@ public class GamePanel extends JPanel implements KeyListener, MouseListener {
         double velX = dx / lenth;
         double velY = dy / lenth;
         bullets.add(new Bullet(playerX, playerY, velX, velY));
+    }
+    @Override 
+    public void mousePressed(MouseEvent e) { //е это переменная где хранится информация о событии мыши
+        if (e.getButton() == MouseEvent.BUTTON1) {
+            bullets.add(new Bullet(playerX + 21, playerY + 21, e.getX(), e.getY()));//коорд курсора
+        }
+    }
+    @Override 
+    public void mouseReleased(MouseEvent e) {
+
+    }
+    @Override 
+    public void mouseClicked(MouseEvent e) {
+
+    }
+    @Override 
+    public void mouseEntered(MouseEvent e) {
+
+    }
+    @Override 
+    public void mouseExited(MouseEvent e) {
+        
     }
 }
