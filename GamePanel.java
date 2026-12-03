@@ -58,6 +58,13 @@ public class GamePanel extends JPanel implements KeyListener, MouseListener {
             System.out.println("GAME OVER!");
         }
         checkbulletCollisions();
+        for (int i = bullets.size() - 1; i >= 0; i--) {//начинаем с послденей пули
+            Bullet bullet = bullets.get(i);
+            bullet.updatePl();//пуля двигается
+            if (bullet.isOutOfBounds(getWidth(), getHeight())) {
+                bullets.remove(i);
+            }
+        }
         repaint();
     }
     @Override 
@@ -170,7 +177,13 @@ public class GamePanel extends JPanel implements KeyListener, MouseListener {
                 enemy1.takeDamage(bullet.getDamage());
                 bullets.remove(i);//remove удаляет из списка элемент
                 if (enemy1.isDead()) {
-                    System.out.println("Slime погиб!");
+                    System.out.println("Первый враг погиб!");
+                }
+            } else if (isColliding((int) bullet.getX(), (int) bullet.getY(), enemy2.getX(), enemy2.getY())) {
+                enemy2.takeDamage(bullet.getDamage());
+                bullets.remove(i);//remove удаляет из списка элемент
+                if (enemy2.isDead()) {
+                    System.out.println("Второй враг погиб!");
                 }
             }
         }
