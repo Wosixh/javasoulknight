@@ -38,5 +38,10 @@ public class Bullet {
     public int getDamage() {
         return damage;
     }
-
+    public int getX() {
+        return (int) x;
+    }
+    public int getY() {
+        return (int) y;
+    }
 }
