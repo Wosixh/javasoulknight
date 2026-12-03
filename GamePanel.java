@@ -73,7 +73,7 @@ public class GamePanel extends JPanel implements KeyListener, MouseListener {
         g.setColor(Color.RED);
         g.drawString("HP: " + playerHealth, 20, 20);
         for (Bullet bullet : bullets) {
-            bullet.draw(g);aaaaa
+            bullet.draw(g);
         }
     }
     @Override 

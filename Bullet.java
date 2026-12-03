@@ -18,8 +18,8 @@ public class Bullet {
         if (dist == 0) {
             dist = 1;
         }
-        velX = dx / (dist * speed);
-        velY = dy /  (dist * speed);
+        velX = (dx / dist) * speed;
+        velY = (dy /  dist) * speed;
     }
     public void updatePl() {
         x += velX;
