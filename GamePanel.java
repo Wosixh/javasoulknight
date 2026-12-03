@@ -49,6 +49,9 @@ public class GamePanel extends JPanel implements KeyListener, MouseListener {
         }
         enemy1.moveToPLayer(playerX, playerY);
         enemy2.moveToPLayer(playerX, playerY); //каждый раз после таймера враги получают координаты игрока
+        for (int i = 0; i < bullets.size(); i++) {//с первой пули и смотрим есть ли еще
+            bullets.get(i).updatePl();
+        }
         checkCollisions();
         if (playerHealth <= 0) {
             timer.stop();
@@ -69,6 +72,9 @@ public class GamePanel extends JPanel implements KeyListener, MouseListener {
         enemy2.draw(g);
         g.setColor(Color.RED);
         g.drawString("HP: " + playerHealth, 20, 20);
+        for (Bullet bullet : bullets) {
+            bullet.draw(g);aaaaa
+        }
     }
     @Override 
     public void keyTyped(KeyEvent e) {
