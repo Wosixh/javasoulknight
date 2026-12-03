@@ -76,12 +76,16 @@ public class GamePanel extends JPanel implements KeyListener, MouseListener {
         g.fillOval(playerX , playerY, 60, 60);
         g.setColor(Color.ORANGE);
         g.fillRect(playerX + 10, playerY + 60, 40, 70);
-        enemy1.draw(g);
-        enemy2.draw(g);
         g.setColor(Color.RED);
         g.drawString("HP: " + playerHealth, 20, 20);
         for (Bullet bullet : bullets) {
             bullet.draw(g);
+        }
+        if (enemy1.isAlive()) {
+            enemy1.draw(g);
+        }
+        if (enemy2.isAlive()) {
+            enemy2.draw(g);
         }
     }
     @Override 
@@ -173,13 +177,13 @@ public class GamePanel extends JPanel implements KeyListener, MouseListener {
     public void checkbulletCollisions() {
         for (int i = bullets.size() - 1; i >= 0; i--) {//-1 тк индексация с 0
             Bullet bullet = bullets.get(i);
-            if (isColliding((int) bullet.getX(), (int) bullet.getY(), enemy1.getX(), enemy1.getY())) {
+            if (enemy1.isAlive() && isColliding((int) bullet.getX(), (int) bullet.getY(), enemy1.getX(), enemy1.getY())) {
                 enemy1.takeDamage(bullet.getDamage());
                 bullets.remove(i);//remove удаляет из списка элемент
                 if (enemy1.isDead()) {
                     System.out.println("Первый враг погиб!");
                 }
-            } else if (isColliding((int) bullet.getX(), (int) bullet.getY(), enemy2.getX(), enemy2.getY())) {
+            } else if (enemy2.isAlive() && isColliding((int) bullet.getX(), (int) bullet.getY(), enemy2.getX(), enemy2.getY())) {
                 enemy2.takeDamage(bullet.getDamage());
                 bullets.remove(i);//remove удаляет из списка элемент
                 if (enemy2.isDead()) {
